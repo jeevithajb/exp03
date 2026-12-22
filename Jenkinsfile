@@ -1,7 +1,9 @@
+
 pipeline {
     agent any
 
     environment {
+        REGISTRY = "localhost:5000"
         IMAGE = "student-demo-app"
     }
 
@@ -12,18 +14,29 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Test') {
             steps {
                 bat 'python -m py_compile app.py'
-                bat 'docker build -t $IMAGE:latest .'
             }
         }
 
-        stage('Push Image') {
+        stage('Build') {
             steps {
-                bat 'docker tag $IMAGE:latest localhost:5000/$IMAGE:latest'
-                bat 'docker push localhost:5000/$IMAGE:latest'
+                bat "docker build -t ${REGISTRY}/${IMAGE}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE}:latest ."
             }
+        }
+
+        stage('Push') {
+            steps {
+                bat "docker push ${REGISTRY}/${IMAGE}:${BUILD_NUMBER}"
+                bat "docker push ${REGISTRY}/${IMAGE}:latest"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Docker images pushed successfully!'
         }
     }
 }
