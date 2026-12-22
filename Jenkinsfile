@@ -14,11 +14,11 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                bat 'py -m py_compile app.py'
-            }
-        }
+stage('Test') {
+    steps {
+        bat '"C:\\Users\\jeevi\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe" -m py_compile app.py'
+    }
+}
 
         stage('Build') {
             steps {
