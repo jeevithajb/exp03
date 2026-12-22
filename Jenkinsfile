@@ -26,12 +26,13 @@ stage('Test') {
     }
 }
 
-        stage('Push') {
-            steps {
-                bat "docker push ${REGISTRY}/${IMAGE}:${BUILD_NUMBER}"
-                bat "docker push ${REGISTRY}/${IMAGE}:latest"
-            }
-        }
+       stage('Push') {
+    steps {
+        bat '"C:\\Users\\jeevi\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/student-demo-app:8'
+
+        bat '"C:\\Users\\jeevi\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/student-demo-app:latest'
+    }
+}
     }
 
     post {
