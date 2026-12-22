@@ -20,11 +20,11 @@ stage('Test') {
     }
 }
 
-        stage('Build') {
-            steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE}:latest ."
-            }
-        }
+       stage('Build') {
+    steps {
+        bat '"C:\\Users\\jeevi\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t localhost:5000/student-demo-app:8 -t localhost:5000/student-demo-app:latest .'
+    }
+}
 
         stage('Push') {
             steps {
